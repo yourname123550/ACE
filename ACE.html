@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>和平精英拦截</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei",sans-serif;}
+
+.main{
+  width:100vw;
+  height:100vh;
+  background:#111;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  transition: background 0.3s;
+  position:relative;
+  overflow:hidden;
+}
+
+.title{
+  font-size: 36px;
+  color: #ff3333;
+  margin-bottom: 30px;
+  font-weight:bold;
+}
+
+#startBtn{
+  padding:14px 32px;
+  font-size:18px;
+  background:#000;
+  color:#0f0;
+  border:2px solid #0f0;
+  cursor:pointer;
+  border-radius:6px;
+  transition:.3s;
+}
+#startBtn:hover{
+  background:#0f0;
+  color:#000;
+}
+
+.verify{
+  display:none;
+  text-align:center;
+  color:#fff;
+}
+.verify input{
+  padding:10px 16px;
+  font-size:16px;
+  margin:16px 0;
+  background:#222;
+  color:#0f0;
+  border:1px solid #0f0;
+  outline:none;
+  text-align:center;
+}
+.verify button{
+  padding:8px 24px;
+  background:#000;
+  color:#0f0;
+  border:1px solid #0f0;
+  cursor:pointer;
+}
+
+.warn{
+  color:#ff0;
+  font-size:16px;
+  margin-top:10px;
+  display:none;
+}
+
+.success{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#0033ff;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:10;
+}
+
+/* 渐变彩色炫酷文字 */
+.gradient-text{
+  font-size: 42px;
+  font-weight: bold;
+  background: linear-gradient(90deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff);
+  background-size: 600% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientMove 3s linear infinite;
+  text-shadow: 0 0 15px rgba(255,255,255,0.8);
+  letter-spacing: 3px;
+}
+
+@keyframes gradientMove {
+  0%{ background-position: 0% 50%; }
+  100%{ background-position: 600% 50%; }
+}
+
+/* 气泡样式 */
+.bubble{
+  position:absolute;
+  background:rgba(255,255,255,0.3);
+  border-radius:50%;
+  animation: floatUp linear infinite;
+  z-index:11;
+}
+
+@keyframes floatUp {
+  0%{
+    transform:translateY(100vh) scale(0.5);
+    opacity:0;
+  }
+  10%{
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-100px) scale(1);
+    opacity:0;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="main" id="mainPage">
+  <div class="title">和平精英拦截</div>
+  <button id="startBtn">启动验证</button>
+  
+  <div class="verify" id="verifyBox">
+    <p>请输入卡密</p>
+    <input type="text" id="key" placeholder="输入卡密">
+    <br>
+    <button onclick="checkKey()">确认验证</button>
+    <div class="warn" id="warnText">卡密错误，拦截启动！</div>
+  </div>
+</div>
+
+<div class="success" id="successPage">
+  <div class="gradient-text">A C E 拦截已被破解</div>
+</div>
+
+<script>
+const startBtn = document.getElementById('startBtn');
+const verifyBox = document.getElementById('verifyBox');
+const mainPage = document.getElementById('mainPage');
+const warnText = document.getElementById('warnText');
+const successPage = document.getElementById('successPage');
+
+startBtn.onclick = function(){
+  startBtn.style.display = 'none';
+  verifyBox.style.display = 'block';
+};
+
+function checkKey(){
+  let val = document.getElementById('key').value.trim();
+  
+  if(val === 'ACE666'){
+    mainPage.style.display = 'none';
+    successPage.style.display = 'flex';
+    createBubbles();
+  }else{
+    mainPage.style.background = '#ff0000';
+    warnText.style.display = 'block';
+  }
+}
+
+// 生成随机气泡
+function createBubbles(){
+  const count = 25;
+  for(let i=0;i<count;i++){
+    let bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    
+    let size = Math.random() * 60 + 20;
+    bubble.style.width = size+'px';
+    bubble.style.height = size+'px';
+    
+    bubble.style.left = Math.random()*100+'vw';
+    bubble.style.animationDuration = (Math.random()*6+4)+'s';
+    bubble.style.animationDelay = Math.random()*5+'s';
+    
+    successPage.appendChild(bubble);
+  }
+}
+</script>
+</body>
+</html>
